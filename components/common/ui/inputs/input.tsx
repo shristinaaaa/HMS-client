@@ -7,7 +7,7 @@ interface IProps<T extends FieldValues> {
     id: string;
     label: string;
     placeholder: string;
-    type?: 'text' | 'number' | 'password';
+    type?: 'text' | 'password' | 'number' | 'date' | 'email' | 'file'
     required?: boolean;
     register: UseFormRegister<T>;
     error?: string;
@@ -50,7 +50,7 @@ function Input<T extends FieldValues>(
                 />
             ) : (
                 <input
-                    className={`border py-2.5 px-2 rounded-sm ${
+                    className={`text-black border py-2.5 px-2 rounded-sm ${
                         error
                             ? 'border-red-500 focus:border-red-500 focus:outline-red-500'
                             : 'border-gray-200 focus:border-teal-500 focus:outline-teal-500'
