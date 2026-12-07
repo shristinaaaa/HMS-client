@@ -1,15 +1,17 @@
-
-interface IProps{
-    label?:string,
-    type?:'reset'|'submit'|'button'
-    disabled?:boolean
+interface IProps {
+    label?: string,
+    type?: 'reset' | 'submit' | 'button'
+    disabled?: boolean
 }
 
-const Button=({label='Button',type='button',disabled=false}:IProps)=>{
-    return(
+const Button = ({
+    label = 'Button',
+    type = 'button',
+    disabled = false
+}: IProps) => {
+    return (
         <button
-        className=' transition-all duration-300 cursor-pointer py-3 w-full bg-teal-500 hover:bg-teal-600
-             active:bg-teal-700 text-white font-bold rounded-sm disabled:cursor-not-allowed disabled:bg-teal-300'
+            className='transition-all duration-300 cursor-pointer py-3.5 px-5 w-full bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-semibold rounded-lg shadow-md shadow-teal-600/15 disabled:cursor-not-allowed disabled:bg-teal-300 disabled:shadow-none'
             type={type}
             disabled={disabled}
         >

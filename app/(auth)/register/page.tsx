@@ -1,21 +1,38 @@
-
 import RegisterForm from '@/components/forms/register.form'
 import Link from 'next/link'
 
 const RegisterPage = () => {
     return (
-        <main className='tracking-wider min-h-screen flex justify-center items-center flex-col bg-gray-50 py-8 px-4'>
+        <main className='tracking-wide min-h-screen flex justify-center items-center flex-col bg-gradient-to-br from-teal-50 via-slate-50 to-cyan-50 py-10 px-4'>
 
             {/* Container */}
-            <div className='border border-gray-300 px-5 py-6 rounded-md w-full max-w-lg bg-white shadow-sm'>
+            <div className='border border-slate-200 px-5 py-8 sm:px-8 rounded-2xl w-full max-w-xl bg-white shadow-xl shadow-slate-900/5'>
 
                 {/* Title */}
-                <div className='flex flex-col gap-1 mb-5'>
-                    <h1 className='text-2xl font-semibold text-gray-700 text-center'>
+                <div className='flex flex-col gap-2 mb-8'>
+
+                    <div className='mx-auto mb-2 w-14 h-14 rounded-xl bg-teal-50 flex items-center justify-center'>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="30"
+                            height="30"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#0f766e"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M12 6v12M6 12h12" />
+                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                        </svg>
+                    </div>
+
+                    <h1 className='text-2xl font-bold text-slate-800 text-center'>
                         Create Account
                     </h1>
 
-                    <p className='text-xs text-gray-500 text-center'>
+                    <p className='text-sm text-slate-500 text-center'>
                         Register to access our Hospital Management System.
                     </p>
                 </div>
@@ -24,12 +41,12 @@ const RegisterPage = () => {
                 <RegisterForm />
 
                 {/* Login Link */}
-                <div className='text-center mt-4'>
-                    <p className='text-xs text-gray-600'>
+                <div className='text-center mt-6 pt-5 border-t border-slate-100'>
+                    <p className='text-sm text-slate-500'>
                         Already have an account?{' '}
                         <Link
                             href='/login'
-                            className='text-blue-500 italic hover:underline'
+                            className='text-teal-700 font-semibold hover:text-teal-800 hover:underline transition-all'
                         >
                             Login
                         </Link>
@@ -37,6 +54,10 @@ const RegisterPage = () => {
                 </div>
 
             </div>
+
+            <p className='text-xs text-slate-400 mt-6'>
+                MediCare Hospital Management System
+            </p>
 
         </main>
     )

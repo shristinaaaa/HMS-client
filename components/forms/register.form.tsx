@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState } from 'react'
@@ -121,7 +120,7 @@ const RegisterForm = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className='flex flex-col gap-3'
+            className='flex flex-col gap-5'
         >
 
             {/* COMMON FIELDS */}
@@ -139,7 +138,7 @@ const RegisterForm = () => {
             <Input
                 register={register}
                 id='email'
-                label='Email'
+                label='Email Address'
                 name='email'
                 type='email'
                 placeholder='example@gmail.com'
@@ -172,7 +171,7 @@ const RegisterForm = () => {
             <Input
                 register={register}
                 id='phone'
-                label='Phone'
+                label='Phone Number'
                 name='phone'
                 placeholder='9841234567'
                 error={errors?.phone?.message}
@@ -180,16 +179,18 @@ const RegisterForm = () => {
 
             {/* ROLE SELECTION */}
 
-            <div className='flex flex-col gap-1'>
-
-                <label htmlFor='role' className='font-medium text-sm'>
+            <div className='flex flex-col gap-2'>
+                <label
+                    htmlFor='role'
+                    className='font-semibold text-sm text-slate-700'
+                >
                     Register As
                 </label>
 
                 <select
                     id='role'
                     {...register('role')}
-                    className='border border-gray-300 rounded-md p-2 w-full'
+                    className='border border-slate-200 bg-white text-slate-700 rounded-lg p-3 w-full text-sm focus:border-teal-500 focus:ring-2 focus:ring-teal-100 transition-all'
                 >
                     <option value='patient'>Patient</option>
                     <option value='doctor'>Doctor</option>
@@ -197,7 +198,7 @@ const RegisterForm = () => {
                 </select>
 
                 {errors.role && (
-                    <p className='text-red-500 text-sm'>
+                    <p className='text-red-500 text-xs'>
                         {errors.role.message}
                     </p>
                 )}
@@ -208,11 +209,17 @@ const RegisterForm = () => {
 
             {selectedRole === 'patient' && (
 
-                <div className='flex flex-col gap-3'>
+                <div className='flex flex-col gap-5 bg-teal-50/70 border border-teal-100 rounded-xl p-4 sm:p-5'>
 
-                    <h3 className='font-semibold text-gray-700'>
-                        Patient Information
-                    </h3>
+                    <div className='border-b border-teal-100 pb-3'>
+                        <h3 className='font-bold text-teal-800 text-base'>
+                            Patient Information
+                        </h3>
+
+                        <p className='text-xs text-slate-500 mt-1'>
+                            Please provide your personal and medical information.
+                        </p>
+                    </div>
 
                     <Input
                         register={register}
@@ -225,16 +232,18 @@ const RegisterForm = () => {
                         error={errors?.date_of_birth?.message}
                     />
 
-                    <div className='flex flex-col gap-1'>
-
-                        <label htmlFor='gender' className='text-sm font-medium'>
+                    <div className='flex flex-col gap-2'>
+                        <label
+                            htmlFor='gender'
+                            className='text-sm font-semibold text-slate-700'
+                        >
                             Gender
                         </label>
 
                         <select
                             id='gender'
                             {...register('gender')}
-                            className='border border-gray-300 rounded-md p-2'
+                            className='border border-slate-200 bg-white text-slate-700 rounded-lg p-3 text-sm focus:border-teal-500 focus:ring-2 focus:ring-teal-100'
                         >
                             <option value=''>Select Gender</option>
                             <option value='male'>Male</option>
@@ -243,23 +252,25 @@ const RegisterForm = () => {
                         </select>
 
                         {errors.gender && (
-                            <p className='text-red-500 text-sm'>
+                            <p className='text-red-500 text-xs'>
                                 {errors.gender.message}
                             </p>
                         )}
 
                     </div>
 
-                    <div className='flex flex-col gap-1'>
-
-                        <label htmlFor='blood_group' className='text-sm font-medium'>
+                    <div className='flex flex-col gap-2'>
+                        <label
+                            htmlFor='blood_group'
+                            className='text-sm font-semibold text-slate-700'
+                        >
                             Blood Group
                         </label>
 
                         <select
                             id='blood_group'
                             {...register('blood_group')}
-                            className='border border-gray-300 rounded-md p-2'
+                            className='border border-slate-200 bg-white text-slate-700 rounded-lg p-3 text-sm focus:border-teal-500 focus:ring-2 focus:ring-teal-100'
                         >
                             <option value=''>Select Blood Group</option>
 
@@ -272,7 +283,7 @@ const RegisterForm = () => {
                         </select>
 
                         {errors.blood_group && (
-                            <p className='text-red-500 text-sm'>
+                            <p className='text-red-500 text-xs'>
                                 {errors.blood_group.message}
                             </p>
                         )}
@@ -306,11 +317,17 @@ const RegisterForm = () => {
 
             {selectedRole === 'doctor' && (
 
-                <div className='flex flex-col gap-3'>
+                <div className='flex flex-col gap-5 bg-teal-50/70 border border-teal-100 rounded-xl p-4 sm:p-5'>
 
-                    <h3 className='font-semibold text-gray-700'>
-                        Doctor Information
-                    </h3>
+                    <div className='border-b border-teal-100 pb-3'>
+                        <h3 className='font-bold text-teal-800 text-base'>
+                            Doctor Information
+                        </h3>
+
+                        <p className='text-xs text-slate-500 mt-1'>
+                            Please provide your professional details.
+                        </p>
+                    </div>
 
                     <Input
                         register={register}
@@ -352,21 +369,22 @@ const RegisterForm = () => {
                         error={errors?.experience?.message}
                     />
 
-                    <p className='text-xs text-gray-500'>
-                        Your doctor account will require admin approval
-                        before you can access the system.
-                    </p>
+                    <div className='bg-white border border-teal-100 rounded-lg p-3'>
+                        <p className='text-xs text-teal-800 leading-relaxed'>
+                            Your doctor account will require admin approval
+                            before you can access the system.
+                        </p>
+                    </div>
 
                 </div>
             )}
 
             {/* PROFILE IMAGE */}
 
-            <div className='flex flex-col gap-1'>
-
+            <div className='flex flex-col gap-2'>
                 <label
                     htmlFor='profile_image'
-                    className='font-medium text-sm'
+                    className='font-semibold text-sm text-slate-700'
                 >
                     Profile Image
                 </label>
@@ -378,14 +396,14 @@ const RegisterForm = () => {
                     onChange={(e) => {
                         setProfileImage(e.target.files?.[0] || null)
                     }}
-                    className='border border-gray-300 rounded-md p-2 w-full'
+                    className='border border-slate-200 bg-white rounded-lg p-3 w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-teal-50 file:text-teal-700 file:font-semibold hover:file:bg-teal-100 transition-all'
                 />
 
             </div>
 
             {/* SUBMIT BUTTON */}
 
-            <div className='w-full mt-3'>
+            <div className='w-full mt-2'>
 
                 <Button
                     type='submit'

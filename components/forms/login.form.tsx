@@ -1,4 +1,3 @@
-
 'use client'
 
 import Input from '../common/ui/inputs/input'
@@ -84,7 +83,7 @@ const LoginForm = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className='flex flex-col gap-1'
+            className='flex flex-col gap-5'
         >
 
             {/* Email */}
@@ -92,7 +91,7 @@ const LoginForm = () => {
                 placeholder='johndoe@gmail.com'
                 name='email'
                 id='email'
-                label='Email'
+                label='Email Address'
                 register={register}
                 required={true}
                 error={errors?.email?.message}
@@ -110,7 +109,7 @@ const LoginForm = () => {
                 error={errors?.password?.message}
             />
 
-            <div className='w-full mt-3'>
+            <div className='w-full mt-2'>
                 <Button
                     type='submit'
                     disabled={isPending}
