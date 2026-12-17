@@ -20,7 +20,7 @@ const LoginForm = () => {
     const {
         register,
         handleSubmit,
-        formState: { errors }
+        formState: { errors }  //handle submit ko error wala part UI ma dekhauna   
     } = useForm<TLoginInput>({
         defaultValues: {
             email: '',
@@ -42,7 +42,7 @@ const LoginForm = () => {
                 case Role.ADMIN:
                     router.replace('/admin')
                     break
-
+  
                 case Role.DOCTOR:
                     router.replace('/doctor')
                     break
@@ -75,7 +75,7 @@ const LoginForm = () => {
         }
     })
 
-    // Axios + React Query
+    
     const onSubmit: SubmitHandler<TLoginInput> = (formData) => {
         mutate(formData)
     }
