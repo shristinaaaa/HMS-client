@@ -1,3 +1,4 @@
+
 'use client'
 
 import Input from '../common/ui/inputs/input'
@@ -20,7 +21,7 @@ const LoginForm = () => {
     const {
         register,
         handleSubmit,
-        formState: { errors }  //handle submit ko error wala part UI ma dekhauna   
+        formState: { errors }  // handle submit ko error wala part UI ma dekhauna
     } = useForm<TLoginInput>({
         defaultValues: {
             email: '',
@@ -39,25 +40,26 @@ const LoginForm = () => {
             const userRole = response.data.user.role
 
             switch (userRole) {
+
                 case Role.ADMIN:
-                    router.replace('/admin')
+                    router.replace("/dashboard/admin")
                     break
-  
+
                 case Role.DOCTOR:
-                    router.replace('/doctor')
+                    router.replace("/dashboard/doctor")
                     break
 
                 case Role.PATIENT:
-                    router.replace('/')
+                    router.replace("/dashboard/patient")
                     break
 
                 case Role.RECEPTIONIST:
-                    router.replace('/receptionist')
+                    router.replace("/dashboard/receptionist")
                     break
 
                 default:
-                    router.replace('/login')
-                    toast.error('Invalid user role')
+                    router.replace("/login")
+                    toast.error("Invalid user role")
                     return
             }
 
@@ -75,7 +77,6 @@ const LoginForm = () => {
         }
     })
 
-    
     const onSubmit: SubmitHandler<TLoginInput> = (formData) => {
         mutate(formData)
     }
