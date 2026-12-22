@@ -125,7 +125,7 @@ const DashboardSidebar = ({
     const pathname = usePathname();
 
     // Identify the current user's role from the URL
-    const role = pathname.split("/")[2] as keyof typeof navigation;
+    const role = pathname.split("/")[2] as keyof typeof navigation; //split creates empty string in index 0  
 
     // Get navigation items according to the role
     const menuItems = navigation[role] || [];
