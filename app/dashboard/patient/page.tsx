@@ -6,8 +6,12 @@ import { usePatientDashboard } from "@/hooks/useDashboard";
 import StatCard from "@/components/dashboard/StatCard";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import RecentAppointments from "@/components/dashboard/RecentAppointments";
+import { useRouter } from "next/navigation";
+import Button from "@/components/common/ui/buttons/button";
+
 
 const PatientDashboard = () => {
+    const router=useRouter();
 
     const { data, isLoading, isError, refetch } = usePatientDashboard();
 
@@ -33,6 +37,19 @@ const PatientDashboard = () => {
                 title="Patient Dashboard"
                 description="Manage your appointments and health information."
             />
+
+            <div className="flex justify-end">
+                <div className="w-auto">
+                    <Button 
+                        label="+ Book Appointment"
+                        type="button"
+                        disabled={false}
+                        onClick={()=>
+                            router.push("/dashboard/patient/book-appointment")
+                        }
+                    />
+                </div>
+            </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
