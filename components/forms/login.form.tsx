@@ -72,10 +72,19 @@ const LoginForm = () => {
             })
         },
 
-        onError: (error) => {
-            toast.error(error?.message ?? 'Something went wrong')
-        }
-    })
+        onError: (error: unknown) => {
+        const message =
+        error instanceof Error
+            ? error.message
+            : typeof error === 'object' &&
+              error !== null &&
+              'message' in error
+                ? String(error.message)
+                : 'Something went wrong';
+
+        toast.error(message);
+}
+       })
 
     const onSubmit: SubmitHandler<TLoginInput> = (formData) => {
         mutate(formData)

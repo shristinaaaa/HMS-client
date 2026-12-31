@@ -110,3 +110,26 @@ export const registerSchema = yup.object({
     otherwise: (schema) => schema.optional(),
   }),
 });
+
+export const forgotPasswordSchema=yup.object({
+  email:yup.string().trim().email("Invalid email format").required("Email is required"),
+});
+
+export const resetPasswordSchema=yup.object({
+  email:yup.string().trim().email("Invalid email format").required("Email is required"),
+  otp:yup.string().trim().required("Otp is required"),
+  newPassword:yup.string().min(8,"Password must be atleast 8 characters").required("New password must is required"),
+});
+
+export const requestEmailChange= yup.object({
+  newEmail:yup.string().trim().email("Invalid email format").required("New email is required"),
+});
+
+export const verifyEmailChange= yup.object({
+  otp:yup.string().trim().required("OTP is required"),
+});
+
+export const editProfileSchema= yup.object({
+  full_name:yup.string().trim().min(3,"full name must be atleast 3 characters").max(30,"full name cannot exceed 30 characters").optional(),
+  phone:yup.string().optional().nullable().test("phone-length","phone number must be between 10 and 15 characters",(value)=> value ===undefined || value===null || (value.length >=10 && value.length <=15 )),
+});

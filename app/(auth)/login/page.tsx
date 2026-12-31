@@ -45,18 +45,17 @@ const Login = () => {
 
                 <LoginForm />
 
-                {/* Additional Links */}
-                <div className='text-center mt-6 pt-5 border-t border-slate-100'>
+                <div className='flex justify-center mt-3'>
+                       <Link href={'/forgot-password'} className='text-sm text-teal-700 font-semibold hover:underline'>
+                            Forgot Password?
+                       </Link>
+                </div>
 
-                    {/* <Link href={'/forgot-password'}>
-                        <small className='text-teal-600 hover:text-teal-700 text-center'>
-                            Forgot password?
-                        </small>
-                    </Link> */}
+                <div className='text-center mt-6 pt-5 border-t border-slate-100'>
 
                     <p className='text-sm text-slate-500'>
                         Don&apos;t have an Account?{' '}
-                        <Link href={'/register'}>
+                        <Link href={'register'}>
                             <span className='text-teal-700 font-semibold hover:underline'>
                                 Create Account
                             </span>

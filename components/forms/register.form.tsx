@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 
 import Input from '../common/ui/inputs/input'
@@ -14,6 +14,7 @@ import Button from '../common/ui/buttons/button'
 import { TRegisterInput } from '@/types/auth.types'
 import { registerSchema } from '@/schema/auth.schema'
 import { register as registerUser } from '@/api/auth.api'
+import { getAllDoctorCategories } from '@/api/doctorcategory.api'
 
 const RegisterForm = () => {
 
@@ -53,6 +54,17 @@ const RegisterForm = () => {
 
     // Watch selected role
     const selectedRole = watch('role')
+
+    // Fetch doctor categories from database
+    const {
+        data: categories = [],
+        isLoading: isLoadingCategories,
+        isError: isCategoryError
+    } = useQuery({
+        queryKey: ['doctor-categories'],
+        queryFn: getAllDoctorCategories,
+        enabled: selectedRole === 'doctor'
+    })
 
     // Register mutation
     const { mutate, isPending } = useMutation({
@@ -102,6 +114,7 @@ const RegisterForm = () => {
         // DOCTOR FIELDS
         if (data.role === 'doctor') {
 
+            // Send selected category MongoDB ID
             formData.append('category', data.category || '')
             formData.append('qualification', data.qualification || '')
             formData.append('license_number', data.license_number || '')
@@ -330,15 +343,60 @@ const RegisterForm = () => {
                         </p>
                     </div>
 
-                    <Input
-                        register={register}
-                        id='category'
-                        label='Doctor Category ID'
-                        name='category'
-                        placeholder='Enter doctor category ID'
-                        required
-                        error={errors?.category?.message}
-                    />
+                    {/* DOCTOR CATEGORY DROPDOWN */}
+
+                    <div className='flex flex-col gap-2'>
+                        <label
+                            htmlFor='category'
+                            className='text-sm font-semibold text-slate-700'
+                        >
+                            Doctor Category
+                        </label>
+
+                        <select
+                            id='category'
+                            {...register('category')}
+                            disabled={isLoadingCategories || isCategoryError}
+                            className='border border-slate-200 bg-white text-slate-700 rounded-lg p-3 w-full text-sm focus:border-teal-500 focus:ring-2 focus:ring-teal-100 transition-all disabled:bg-slate-100 disabled:cursor-not-allowed'
+                        >
+                            <option value=''>
+                                {isLoadingCategories
+                                    ? 'Loading categories...'
+                                    : isCategoryError
+                                        ? 'Unable to load categories'
+                                        : 'Select Doctor Category'}
+                            </option>
+
+                            {categories.map((category) => (
+                                <option
+                                    key={category._id}
+                                    value={category._id}
+                                >
+                                    {category.name}
+                                </option>
+                            ))}
+
+                        </select>
+
+                        {errors.category && (
+                            <p className='text-red-500 text-xs'>
+                                {errors.category.message}
+                            </p>
+                        )}
+
+                        {isCategoryError && (
+                            <p className='text-red-500 text-xs'>
+                                Could not fetch doctor categories. Please refresh and try again.
+                            </p>
+                        )}
+
+                        {!isLoadingCategories && !isCategoryError && categories.length === 0 && (
+                            <p className='text-amber-600 text-xs'>
+                                No doctor categories available. Please contact the administrator.
+                            </p>
+                        )}
+
+                    </div>
 
                     <Input
                         register={register}
@@ -409,6 +467,7 @@ const RegisterForm = () => {
                 <Button
                     type='submit'
                     label={isPending ? 'Creating Account...' : 'Create Account'}
+                    disabled={isPending}
                 />
 
             </div>
