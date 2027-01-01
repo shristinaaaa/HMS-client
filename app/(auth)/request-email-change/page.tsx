@@ -25,12 +25,15 @@ const RequestEmailChange=()=>{
                         Enter your new email address.We will send a verification OTP to confirm the change.
                     </p>
                     <RequestEmailChangeForm />
-                    <p>
-                        Want to go back?
-                        <Link href='/login' className="text-teal-700 font-semibold hover:underline">
-                           Login
-                        </Link>
-                    </p>
+                                        <p className='text-sm text-slate-500 text-center mt-10'>
+                                            Want to go back?
+                                            <Link href='/login'>
+                                                <span className='text-teal-700 font-semibold hover:underline'>
+                                                    Login
+                                                </span>
+                                            </Link>
+                                        </p>
+                    
                 </div>
             </div>
             <Footer />

@@ -41,8 +41,15 @@ const Login = () => {
                         Forgot Password?
                     </Link>
                 </div>
+                <div className='flex justify-center mt-3'>
+                    <Link href={'/request-email-change'} className='text-sm text-teal-700 font-semibold hover:underline'>
+                        Change Email?
+                    </Link>
+                </div>
 
-                <div className='text-center mt-6 pt-5 border-t border-slate-100'>
+
+
+                <div className='text-center  pt-5 border-t border-slate-100'>
 
                     <p className='text-sm text-slate-500'>
                         Don&apos;t have an Account?{' '}
