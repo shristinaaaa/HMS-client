@@ -1,7 +1,9 @@
+
 import ResetPasswordForm from '@/components/forms/reset-password.form'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { LuLockKeyhole } from 'react-icons/lu'
+import { Suspense } from 'react'
 
 export const metadata: Metadata = {
     title: 'Reset Password | MediCare HMS',
@@ -14,7 +16,8 @@ interface IProps {
     }>
 }
 
-const ResetPassword = async ({ searchParams }: IProps) => {
+// Component accessing searchParams
+const ResetPasswordContent = async ({ searchParams }: IProps) => {
 
     const { email } = await searchParams
 
@@ -49,7 +52,7 @@ const ResetPassword = async ({ searchParams }: IProps) => {
 
                 {/* Form */}
                 {email ? (
-                    <ResetPasswordForm email={email} otp='' newPassword='' confirmPassword='' />
+                    <ResetPasswordForm email={email} />
                 ) : (
                     <div className='text-center text-sm text-red-500'>
                         Email address is missing. Please request a new OTP.
@@ -73,11 +76,30 @@ const ResetPassword = async ({ searchParams }: IProps) => {
 
             </div>
 
+            {/* Footer */}
             <p className='text-xs text-slate-400 mt-6'>
                 MediCare Hospital Management System
             </p>
 
         </main>
+    )
+}
+
+// Main page component
+const ResetPassword = ({ searchParams }: IProps) => {
+
+    return (
+        <Suspense
+            fallback={
+                <div className='min-h-screen flex justify-center items-center bg-slate-50'>
+                    <p className='text-sm text-slate-500'>
+                        Loading...
+                    </p>
+                </div>
+            }
+        >
+            <ResetPasswordContent searchParams={searchParams} />
+        </Suspense>
     )
 }
 
