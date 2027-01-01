@@ -15,7 +15,7 @@ import { AxiosError } from "axios";
 // LOGIN
 export const login = async (data: TLoginInput) => {
     try {
-        const response = await api.post("/login", data);
+        const response = await api.post("/auth/login", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -26,9 +26,9 @@ export const login = async (data: TLoginInput) => {
 };
 
 // REGISTER
-export const register = async (data: TRegisterInput) => {
+export const register = async (data: TRegisterInput | FormData) => {
     try {
-        const response = await api.post("/register", data);
+        const response = await api.post("/auth/register", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -41,7 +41,7 @@ export const register = async (data: TRegisterInput) => {
 // GET PROFILE
 export const getProfile = async () => {
     try {
-        const response = await api.get("/profile");
+        const response = await api.get("/auth/profile");
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -54,7 +54,7 @@ export const getProfile = async () => {
 // LOGOUT
 export const logout = async () => {
     try {
-        const response = await api.post("/logout");
+        const response = await api.post("/auth/logout");
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -67,7 +67,7 @@ export const logout = async () => {
 // FORGOT PASSWORD
 export const forgotPassword = async (data: TForgotPasswordInput) => {
     try {
-        const response = await api.post("/forgot-password", data);
+        const response = await api.post("/auth/forgot-password", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -80,7 +80,7 @@ export const forgotPassword = async (data: TForgotPasswordInput) => {
 // RESET PASSWORD
 export const resetPassword = async (data: TResetPasswordInput) => {
     try {
-        const response = await api.post("/reset-password", data);
+        const response = await api.post("/auth/reset-password", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -106,7 +106,7 @@ export const requestEmailChange = async (data: TRequestEmailChangeInput) => {
 // VERIFY EMAIL CHANGE
 export const verifyEmailChange = async (data: TVerifyEmailChangeInput) => {
     try {
-        const response = await api.post("auth/verify-email-change", data);
+        const response = await api.post("/auth/verify-email-change", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {
@@ -119,7 +119,7 @@ export const verifyEmailChange = async (data: TVerifyEmailChangeInput) => {
 // EDIT PROFILE
 export const editProfile = async (data: TEditProfileInput) => {
     try {
-        const response = await api.post("auth/edit-profile", data);
+        const response = await api.post("/auth/edit-profile", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {

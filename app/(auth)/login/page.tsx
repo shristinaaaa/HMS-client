@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const Login = () => {
     return (
-        <main className='tracking-wide min-h-screen flex justify-center items-center flex-col bg-gradient-to-br from-teal-50 via-slate-50 to-cyan-50 px-4 py-10'>
+        <main className='tracking-wide min-h-screen flex justify-center items-center flex-col bg-linear-to-br from-teal-50 via-slate-50 to-cyan-50 px-4 py-10'>
 
             {/* Container */}
             <div className='border border-slate-200 px-6 py-8 sm:px-8 rounded-2xl w-full max-w-md bg-white shadow-xl shadow-slate-900/5'>

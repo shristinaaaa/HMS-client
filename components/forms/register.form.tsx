@@ -118,11 +118,18 @@ const RegisterForm = () => {
             formData.append('category', data.category || '')
             formData.append('qualification', data.qualification || '')
             formData.append('license_number', data.license_number || '')
-            formData.append('experience', String(data.experience ?? 0))
+
+            // Experience is optional
+            if (
+                data.experience !== undefined &&
+                data.experience !== null
+            ) {
+                formData.append('experience', String(data.experience))
+            }
 
         }
 
-        // PROFILE IMAGE
+        // PROFILE IMAGE (OPTIONAL)
         if (profileImage) {
             formData.append('profile_image', profileImage)
         }
@@ -194,11 +201,12 @@ const RegisterForm = () => {
             {/* ROLE SELECTION */}
 
             <div className='flex flex-col gap-2'>
+
                 <label
                     htmlFor='role'
                     className='font-semibold text-sm text-slate-700'
                 >
-                    Register As
+                    Register As <span className='text-red-500'>*</span>
                 </label>
 
                 <select
@@ -208,7 +216,6 @@ const RegisterForm = () => {
                 >
                     <option value='patient'>Patient</option>
                     <option value='doctor'>Doctor</option>
-                    <option value='receptionist'>Receptionist</option>
                 </select>
 
                 {errors.role && (
@@ -226,6 +233,7 @@ const RegisterForm = () => {
                 <div className='flex flex-col gap-5 bg-teal-50/70 border border-teal-100 rounded-xl p-4 sm:p-5'>
 
                     <div className='border-b border-teal-100 pb-3'>
+
                         <h3 className='font-bold text-teal-800 text-base'>
                             Patient Information
                         </h3>
@@ -233,6 +241,7 @@ const RegisterForm = () => {
                         <p className='text-xs text-slate-500 mt-1'>
                             Please provide your personal and medical information.
                         </p>
+
                     </div>
 
                     <Input
@@ -246,12 +255,15 @@ const RegisterForm = () => {
                         error={errors?.date_of_birth?.message}
                     />
 
+                    {/* GENDER */}
+
                     <div className='flex flex-col gap-2'>
+
                         <label
                             htmlFor='gender'
                             className='text-sm font-semibold text-slate-700'
                         >
-                            Gender
+                            Gender <span className='text-red-500'>*</span>
                         </label>
 
                         <select
@@ -273,12 +285,15 @@ const RegisterForm = () => {
 
                     </div>
 
+                    {/* BLOOD GROUP */}
+
                     <div className='flex flex-col gap-2'>
+
                         <label
                             htmlFor='blood_group'
                             className='text-sm font-semibold text-slate-700'
                         >
-                            Blood Group
+                            Blood Group <span className='text-red-500'>*</span>
                         </label>
 
                         <select
@@ -334,6 +349,7 @@ const RegisterForm = () => {
                 <div className='flex flex-col gap-5 bg-teal-50/70 border border-teal-100 rounded-xl p-4 sm:p-5'>
 
                     <div className='border-b border-teal-100 pb-3'>
+
                         <h3 className='font-bold text-teal-800 text-base'>
                             Doctor Information
                         </h3>
@@ -341,16 +357,18 @@ const RegisterForm = () => {
                         <p className='text-xs text-slate-500 mt-1'>
                             Please provide your professional details.
                         </p>
+
                     </div>
 
-                    {/* DOCTOR CATEGORY DROPDOWN */}
+                    {/* DOCTOR CATEGORY */}
 
                     <div className='flex flex-col gap-2'>
+
                         <label
                             htmlFor='category'
                             className='text-sm font-semibold text-slate-700'
                         >
-                            Doctor Category
+                            Doctor Category <span className='text-red-500'>*</span>
                         </label>
 
                         <select
@@ -421,7 +439,7 @@ const RegisterForm = () => {
                     <Input
                         register={register}
                         id='experience'
-                        label='Experience (Years)'
+                        label='Experience (Years) (Optional)'
                         name='experience'
                         type='number'
                         placeholder='Enter years of experience'
@@ -429,10 +447,12 @@ const RegisterForm = () => {
                     />
 
                     <div className='bg-white border border-teal-100 rounded-lg p-3'>
+
                         <p className='text-xs text-teal-800 leading-relaxed'>
                             Your doctor account will require admin approval
                             before you can access the system.
                         </p>
+
                     </div>
 
                 </div>
@@ -441,11 +461,12 @@ const RegisterForm = () => {
             {/* PROFILE IMAGE */}
 
             <div className='flex flex-col gap-2'>
+
                 <label
                     htmlFor='profile_image'
                     className='font-semibold text-sm text-slate-700'
                 >
-                    Profile Image
+                    Profile Image <span className='text-slate-400 font-normal'>(Optional)</span>
                 </label>
 
                 <input
