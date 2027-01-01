@@ -93,7 +93,7 @@ export const resetPassword = async (data: TResetPasswordInput) => {
 // REQUEST EMAIL CHANGE
 export const requestEmailChange = async (data: TRequestEmailChangeInput) => {
     try {
-        const response = await api.post("auth/request-email-change", data);
+        const response = await api.post("/auth/request-email-change", data);
         return response.data;
     } catch (error: unknown) {
         if (error instanceof AxiosError) {

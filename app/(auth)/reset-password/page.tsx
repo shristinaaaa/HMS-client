@@ -1,6 +1,7 @@
 import ResetPasswordForm from '@/components/forms/reset-password.form'
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { LuLockKeyhole } from 'react-icons/lu'
 
 export const metadata: Metadata = {
     title: 'Reset Password | MediCare HMS',
@@ -29,21 +30,10 @@ const ResetPassword = async ({ searchParams }: IProps) => {
                     {/* Icon */}
                     <div className='mx-auto mb-2 w-14 h-14 rounded-xl bg-teal-50 flex items-center justify-center'>
 
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="30"
-                            height="30"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="#0f766e"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <rect x="3" y="11" width="18" height="11" rx="2" />
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                            <circle cx="12" cy="16" r="1" />
-                        </svg>
+                        <LuLockKeyhole
+                            size={30}
+                            className='text-teal-700'
+                        />
 
                     </div>
 

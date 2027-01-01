@@ -122,12 +122,12 @@ export const resetPasswordSchema=yup.object({
   confirmPassword:yup.string().required("Please confirm your password").oneOf([yup.ref("newPassword")],"passwords don't match"),
 });
 
-export const requestEmailChange= yup.object({
+export const requestEmailChangeSchema= yup.object({
   newEmail:yup.string().trim().email("Invalid email format").required("New email is required"),
 });
 
-export const verifyEmailChange= yup.object({
-  otp:yup.string().trim().required("OTP is required"),
+export const verifyEmailChangeSchema= yup.object({
+  otp:yup.string().trim().required("OTP is required").length(6,"OTP must be 6 digits").matches(/^[0-9]+$/,'OTP must contain only numbers'),
 });
 
 export const editProfileSchema= yup.object({
